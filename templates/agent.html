@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftBite | Delivery Agent</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Playfair+Display:wght@700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div id="toast-container"></div>
+    
+    <nav class="navbar">
+        <a href="#" class="logo" style="color:var(--agent-blue)" onclick="loadDashboard()">SwiftBite Agent</a>
+        <div class="nav-links">
+            <span id="user-name-display" style="font-weight:bold"></span>
+            <button id="toggle-status-btn" class="btn-small" onclick="toggleOnlineStatus()">🟢 Online</button>
+            <a href="#" class="nav-link" onclick="loadDashboard()">Dashboard</a>
+            <a href="#" class="nav-link" onclick="loadHistory()">History</a>
+            <a href="#" class="nav-link" onclick="logout()" style="color:#EF4444">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <!-- Dashboard View -->
+        <div id="page-dashboard" class="page-view">
+            <h2>Agent Dashboard</h2>
+            <p style="color:gray">Manage your active delivery or pick up a new one.</p>
+            
+            <!-- Active Order Section -->
+            <div id="active-order-area" class="mt-4 hidden" style="max-width:600px">
+                <!-- Populated dynamically -->
+            </div>
+            
+            <!-- Available Orders Section -->
+            <div id="available-orders-area" class="mt-4" style="max-width:600px">
+                <h3>Available Orders Nearby</h3>
+                <div id="available-orders-list" class="mt-4">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <!-- History View -->
+        <div id="page-history" class="page-view hidden">
+            <h2>Delivery History</h2>
+            <div id="history-list" class="mt-4" style="max-width:600px"></div>
+        </div>
+        
+    </div>
+
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/agent.js"></script>
+</body>
+</html>

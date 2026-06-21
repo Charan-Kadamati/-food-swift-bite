@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftBite | Restaurant Owner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Playfair+Display:wght@700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        table { width: 100%; border-collapse: collapse; background: white; box-shadow: var(--shadow); border-radius: 8px; overflow: hidden; }
+        th { background: var(--bg); text-align: left; padding: 15px; font-weight: bold; border-bottom: 2px solid var(--border); }
+    </style>
+</head>
+<body>
+    <div id="toast-container"></div>
+    
+    <nav class="navbar">
+        <a href="#" class="logo" style="color:var(--owner-green)" onclick="loadDashboard()">Owner Portal</a>
+        <div class="nav-links">
+            <span id="rest-name-display" style="font-weight:bold; margin-right: 20px;"></span>
+            <a href="#" class="nav-link" onclick="loadDashboard()">Orders</a>
+            <a href="#" class="nav-link" onclick="loadMenu()">Manage Menu</a>
+            <a href="#" class="nav-link" onclick="logout()" style="color:#EF4444">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <!-- Dashboard / Orders View -->
+        <div id="page-dashboard" class="page-view">
+            <div class="flex-between mb-4">
+                <h2>Live Orders</h2>
+                <button id="toggle-store-btn" class="btn-small" onclick="toggleStore()"></button>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Orders</div>
+                    <div class="stat-value text-primary" id="stat-orders">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Revenue</div>
+                    <div class="stat-value text-primary" id="stat-revenue">₹0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Rating</div>
+                    <div class="stat-value" id="stat-rating" style="font-size: 1.5rem; margin-top:10px"></div>
+                </div>
+            </div>
+            
+            <h3 class="mt-4 mb-2">Incoming & Active Orders</h3>
+            <div id="orders-list"></div>
+        </div>
+
+        <!-- Menu Management View -->
+        <div id="page-menu" class="page-view hidden">
+            <div class="flex-between mb-4">
+                <h2>Menu Management</h2>
+                <button class="btn-main" style="width:auto; padding:8px 20px; background:var(--owner-green)" onclick="addMenuItemForm()">+ Add New Item</button>
+            </div>
+            
+            <table class="mt-4">
+                <thead>
+                    <tr>
+                        <th style="width: 40%">Item Name</th>
+                        <th style="width: 15%">Category</th>
+                        <th style="width: 15%">Price</th>
+                        <th style="width: 15%">Available</th>
+                        <th style="width: 15%; text-align:right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="menu-tbody">
+                    <!-- Populated dynamically -->
+                </tbody>
+            </table>
+        </div>
+        
+    </div>
+
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/owner.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftBite | Customer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Playfair+Display:wght@700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div id="toast-container"></div>
+    
+    <nav class="navbar">
+        <a href="#" class="logo" onclick="loadRestaurants()">SwiftBite</a>
+        <div class="nav-links">
+            <span id="user-name-display"></span>
+            <a href="#" class="nav-link" onclick="openModal('ai-modal')">✨ Ask AI</a>
+            <a href="#" class="nav-link" onclick="loadHistory()">History</a>
+            <a href="#" class="nav-link" onclick="showCart()" style="position:relative">
+                Cart 🛒 <span id="cart-badge" style="background:var(--primary); color:white; border-radius:50%; padding:2px 8px; font-size:0.8rem; font-family:'Space Mono'; position:absolute; top:-10px; right:-20px;">0</span>
+            </a>
+            <a href="#" class="nav-link" onclick="logout()" style="color:#EF4444">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- AI Modal -->
+        <div id="ai-modal" class="modal-overlay">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h3>✨ SwiftBite AI Assistant</h3>
+                <p style="color:gray; margin-bottom: 15px;">Ask me what you're craving, and I'll find the perfect dish for you!</p>
+                <input type="text" id="ai-input" placeholder="e.g. 'I want something spicy and sweet' or 'Healthy vegan food'">
+                <button class="btn-main mt-2" onclick="askAI()">Find Recommendations</button>
+                <div id="ai-response"></div>
+            </div>
+        </div>
+
+        <!-- Home View -->
+        <div id="page-home" class="page-view">
+            <div style="background: var(--dark); border-radius: var(--border-radius); padding: 40px; color: var(--white); text-align: center; margin-bottom: 30px;">
+                <h2 style="color: var(--white); font-size: 2.5rem; margin-bottom: 10px;">What are you craving today?</h2>
+                <p>Discover the best food and drinks from top restaurants, delivered fast.</p>
+            </div>
+            
+            <div class="filters">
+                <div class="filter-chip active" onclick="loadRestaurants()">All</div>
+                <div class="filter-chip" onclick="loadRestaurants('top')">Top Rated ✨</div>
+                <div class="filter-chip" onclick="loadRestaurants('veg')">Pure Veg 🟢</div>
+            </div>
+            
+            <div id="restaurants-grid" class="grid">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+
+        <!-- Menu View -->
+        <div id="page-menu" class="page-view hidden">
+            <button class="btn-small mb-4" onclick="loadRestaurants()">← Back to Restaurants</button>
+            <h2 id="menu-rest-name" style="margin-bottom: 20px;"></h2>
+            
+            <div id="menu-items" class="grid" style="grid-template-columns: repeat(auto-fill, minmax(100%, 1fr))">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+
+        <!-- Cart View -->
+        <div id="page-cart" class="page-view hidden">
+            <h2>Your Cart</h2>
+            <div class="grid" style="grid-template-columns: 2fr 1fr; gap: 30px; margin-top:20px;">
+                
+                <div class="card" style="padding:20px;">
+                    <h3>Items</h3>
+                    <div id="cart-items-container" class="cart-list"></div>
+                    
+                    <div style="margin-top:30px">
+                        <h4>Delivery Address</h4>
+                        <input type="text" id="delivery-address" value="14 Anna Nagar, Chennai" class="mt-2">
+                    </div>
+                </div>
+                
+                <div class="card" style="padding:20px; height: fit-content;">
+                    <h3>Bill Summary</h3>
+                    
+                    <div class="mt-4 flex-between">
+                        <input type="text" id="promo-input" placeholder="Promo code" style="margin-bottom:0; flex:1; margin-right:10px">
+                        <button class="btn-small" onclick="applyPromo()">Apply</button>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <div class="flex-between mb-2"><span>Subtotal</span> <span class="price" id="bill-subtotal"></span></div>
+                        <div class="flex-between mb-2"><span>Delivery</span> <span class="price" id="bill-delivery"></span></div>
+                        <div class="flex-between mb-2"><span>Tax (5%)</span> <span class="price" id="bill-tax"></span></div>
+                        <div class="flex-between mb-2" style="color:var(--owner-green)"><span>Discount</span> <span class="price" id="bill-discount"></span></div>
+                        <hr style="border:0; border-top:1px solid var(--border); margin:15px 0;">
+                        <div class="flex-between"><h4>Total To Pay</h4> <h4 class="price text-primary" id="bill-total"></h4></div>
+                    </div>
+                    
+                    <button class="btn-main mt-4" id="btn-place-order" onclick="placeOrder()">Place Order</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tracking View -->
+        <div id="page-track" class="page-view hidden">
+            <div class="card" style="padding:40px; text-align:center; max-width: 600px; margin: 0 auto;">
+                <h2>Tracking Order <span id="track-order-id" style="color:var(--primary)"></span></h2>
+                <h4 class="mt-2" id="track-agent-name" style="color:gray"></h4>
+                
+                <div class="progress-container">
+                    <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+                    <div class="progress-step active" title="Placed">📝</div>
+                    <div class="progress-step" title="Preparing">🍳</div>
+                    <div class="progress-step" title="Out for Delivery">🛵</div>
+                    <div class="progress-step" title="Delivered">🏠</div>
+                </div>
+                
+                <p style="color:gray" class="mt-4">Your order status updates automatically...</p>
+                <button class="btn-small mt-4" onclick="loadRestaurants()">Back to Home</button>
+            </div>
+        </div>
+
+        <!-- History View -->
+        <div id="page-history" class="page-view hidden">
+            <h2>Order History</h2>
+            <div id="history-list" class="mt-4"></div>
+        </div>
+
+    </div>
+
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/customer.js"></script>
+</body>
+</html>
